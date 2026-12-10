@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
+
+:root {
+  --ink: #172621;
+  --muted: #77827c;
+  --line: #e4e8e3;
+  --paper: #f7f8f4;
+  --white: #fff;
+  --green: #166d50;
+  --gold: #b2874d;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font-family: "DM Sans", sans-serif; background: var(--paper); }
+button, input { font: inherit; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.page-shell { width: min(1192px, calc(100% - 64px)); margin: 0 auto; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: #18332b; font-size: 14px; font-weight: 700; letter-spacing: .1em; }
+.brand-light { color: #758179; font-weight: 500; }
+.brand-mark { width: 24px; height: 24px; display: flex; align-items: end; gap: 3px; padding: 4px 3px; border-radius: 7px; background: #18372c; }
+.brand-mark span { display: block; width: 4px; background: #d0aa70; border-radius: 2px; }
+.brand-mark span:nth-child(1) { height: 7px; }
+.brand-mark span:nth-child(2) { height: 12px; }
+.brand-mark span:nth-child(3) { height: 9px; }
+.topbar-right { display: flex; align-items: center; gap: 9px; color: #7c8780; font: 10px "DM Mono", monospace; letter-spacing: .03em; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #31956d; box-shadow: 0 0 0 3px #31956d1e; }
+.topbar-divider { height: 13px; width: 1px; background: #dce2dc; margin: 0 5px; }
+.edition { color: #a0a9a2; letter-spacing: .13em; }
+
+.hero { display: flex; align-items: end; justify-content: space-between; padding: 72px 0 54px; border-bottom: 1px solid var(--line); }
+.eyebrow, .section-kicker { margin: 0; color: #7b867e; font: 10px "DM Mono", monospace; letter-spacing: .14em; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--green); }
+.eyebrow span { width: 16px; height: 1px; background: #7da18e; }
+h1 { margin: 21px 0 15px; font-size: clamp(44px, 6.1vw, 76px); line-height: .99; letter-spacing: -.055em; font-weight: 600; }
+h1 em { color: var(--green); font-family: "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: -.04em; }
+.hero-description { margin: 0; color: #717d75; font-size: 14px; }
+.hero-meta { text-align: right; padding-bottom: 5px; }
+.meta-label { color: #9aa29b; font: 9px "DM Mono", monospace; letter-spacing: .15em; }
+.meta-date { margin-top: 9px; font-family: "Playfair Display", Georgia, serif; font-size: 17px; }
+.meta-count { margin-top: 10px; color: #7c8780; font-size: 11px; }
+.meta-count strong { color: #244b3c; font-weight: 700; }
+
+.sentiment-panel { padding: 29px 0 24px; border-bottom: 1px solid var(--line); }
+.sentiment-heading { display: flex; justify-content: space-between; align-items: end; }
+.sentiment-heading h2, .news-title-row h2 { margin: 7px 0 0; font-size: 20px; letter-spacing: -.03em; font-weight: 600; }
+.sentiment-scope { color: #8d9790; font: 10px "DM Mono", monospace; }
+.sentiment-bar { height: 9px; margin-top: 20px; display: flex; overflow: hidden; border-radius: 10px; background: #e9ece8; gap: 2px; }
+.sentiment-bar span { min-width: 0; transition: width .3s ease; }
+.bar-bullish { background: #4b9c77; }
+.bar-neutral { background: #c9c8ad; }
+.bar-bearish { background: #d18776; }
+.sentiment-legend { display: flex; gap: 31px; margin-top: 17px; }
+.legend-item { display: flex; align-items: center; gap: 8px; color: #66736b; font-size: 11px; }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+.legend-dot.bullish { background: #4b9c77; }
+.legend-dot.neutral { background: #c9c8ad; }
+.legend-dot.bearish { background: #d18776; }
+.legend-name { color: #7c8780; }
+.legend-item strong { margin-left: 2px; color: #34473e; font: 12px "DM Mono", monospace; }
+.legend-count { color: #a0a8a1; font: 10px "DM Mono", monospace; }
+.sentiment-note { margin: 13px 0 0; color: #9aa39b; font-size: 10px; }
+
+.news-section { padding: 48px 0 70px; }
+.news-title-row { display: flex; justify-content: space-between; align-items: end; }
+.news-title-row h2 { font-size: 28px; }
+.headline-count { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; width: 24px; height: 24px; border-radius: 50%; background: #e9eee8; color: #5e7468; font: 11px "DM Mono", monospace; vertical-align: 3px; }
+.saved-toggle { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid #dce3dc; border-radius: 8px; background: transparent; color: #66756b; font-size: 11px; cursor: pointer; transition: .18s ease; }
+.saved-toggle:hover, .saved-toggle.selected { border-color: #7b9b88; background: #edf3ed; color: #255640; }
+.saved-toggle svg, .bookmark svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.saved-count { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #dce9df; color: #245c42; font: 10px "DM Mono", monospace; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0 18px; border-bottom: 1px solid var(--line); }
+.source-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.source-tab { border: 0; border-radius: 6px; padding: 8px 11px; background: transparent; color: #828d85; font-size: 11px; cursor: pointer; transition: .18s ease; }
+.source-tab:hover { background: #eff2ed; color: #41554a; }
+.source-tab.active { color: #23563f; background: #e7eee7; font-weight: 600; }
+.search-box { min-width: 212px; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #e2e7e1; border-radius: 7px; color: #8b968f; background: #fbfcf9; }
+.search-box:focus-within { border-color: #9bb6a2; box-shadow: 0 0 0 3px #4c876819; }
+.search-box svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.search-box input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
+.search-box input::placeholder { color: #9aa39c; }
+.clear-search { border: 0; padding: 0; background: none; color: #8d9991; font-size: 17px; line-height: 1; cursor: pointer; }
+.feed-summary { display: flex; align-items: center; gap: 8px; padding: 14px 0 17px; color: #98a19a; font: 9px "DM Mono", monospace; letter-spacing: .02em; }
+.summary-separator { color: #c2c9c2; }
+.summary-spacer { flex: 1; }
+.snapshot-note { color: #a5ada6; }
+.feed-note, .inline-message { margin: 0 0 17px; padding: 10px 12px; border-left: 2px solid #c6a16c; background: #f3f0e8; color: #796c57; font-size: 11px; line-height: 1.5; }
+.inline-message { border-color: #d18776; background: #f8eeeb; color: #865b51; }
+
+.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.article-card { min-height: 196px; display: flex; flex-direction: column; padding: 17px 17px 14px; border: 1px solid #e5e9e3; border-radius: 10px; background: rgba(255,255,255,.68); animation: rise-in .35s both ease; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-3px); border-color: #d2ddd2; box-shadow: 0 9px 25px #26392b0b; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.card-topline { display: flex; justify-content: space-between; align-items: center; }
+.publisher { display: inline-flex; align-items: center; gap: 7px; color: #596a60; font: 10px "DM Mono", monospace; }
+.publisher-dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: #8e9d91; }
+.publisher-yahoo-finance .publisher-dot { background: #7055a1; }
+.publisher-marketwatch .publisher-dot { background: #bb793e; }
+.publisher-reuters .publisher-dot { background: #df753a; }
+.publisher-cnbc .publisher-dot { background: #34739a; }
+.bookmark { display: grid; place-items: center; width: 28px; height: 28px; margin: -5px -5px 0 0; border: 0; border-radius: 6px; background: transparent; color: #9aa49b; cursor: pointer; }
+.bookmark:hover { background: #f0f4ef; color: #47785c; }
+.bookmark.is-saved { color: #2e7452; }
+.bookmark.is-saved svg { fill: #9bc9a8; }
+.article-link { position: relative; display: block; flex: 1; padding: 12px 9px 16px 0; }
+.article-link h3 { margin: 0; color: #2b3931; font-size: 14px; font-weight: 600; line-height: 1.52; letter-spacing: -.015em; transition: color .18s; }
+.article-link:hover h3 { color: #166d50; }
+.open-arrow { position: absolute; right: 0; bottom: 14px; color: #b1bab2; font-size: 14px; transition: .18s; }
+.article-link:hover .open-arrow { color: #39825e; transform: translate(2px,-2px); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #edf0eb; color: #9ba49d; font: 9px "DM Mono", monospace; }
+.sentiment-pill { padding: 4px 7px; border-radius: 5px; font-size: 8px; letter-spacing: .03em; }
+.sentiment-pill.bullish { color: #397351; background: #edf5ef; }
+.sentiment-pill.bearish { color: #a36052; background: #f8efec; }
+.sentiment-pill.neutral { color: #83806a; background: #f3f2e9; }
+.scroll-sentinel { height: 1px; }
+.load-more { display: flex; align-items: center; gap: 9px; margin: 30px auto 0; padding: 11px 16px; border: 1px solid #dce4dc; border-radius: 7px; background: #fff; color: #476252; font-size: 11px; cursor: pointer; }
+.load-more:hover { border-color: #9db4a2; background: #f2f6f1; }
+.load-more span { font-size: 14px; }
+.empty-state { display: grid; justify-items: center; padding: 66px 20px; border: 1px dashed #dfe5dd; border-radius: 10px; color: #7e8a81; text-align: center; }
+.empty-icon { color: #9bad9f; font-size: 34px; }
+.empty-state h3 { margin: 10px 0 5px; color: #42554a; font-size: 16px; }
+.empty-state p { margin: 0; font-size: 12px; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; min-height: 76px; border-top: 1px solid var(--line); color: #9aa39c; }
+.footer-brand { color: #53665a; font-size: 10px; }
+.footer-brand .brand-mark { transform: scale(.86); transform-origin: left center; }
+.site-footer p { font-size: 10px; }
+.footer-right { color: #a4ada5; font: 8px "DM Mono", monospace; letter-spacing: .11em; }
+
+@media (max-width: 850px) {
+  .page-shell { width: min(100% - 40px, 720px); }
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding: 59px 0 45px; }
+  .controls { align-items: flex-start; flex-direction: column; }
+  .search-box { width: 100%; }
+}
+@media (max-width: 560px) {
+  .page-shell { width: calc(100% - 32px); }
+  .topbar { height: 65px; }
+  .topbar-status { font-size: 9px; }
+  .edition, .topbar-divider { display: none; }
+  .hero { display: block; padding: 47px 0 34px; }
+  h1 { margin-top: 18px; font-size: 53px; }
+  .hero-description { max-width: 300px; font-size: 13px; line-height: 1.6; }
+  .hero-meta { display: flex; align-items: baseline; gap: 9px; margin-top: 25px; text-align: left; }
+  .meta-label { font-size: 8px; }
+  .meta-date { margin: 0; font-size: 14px; }
+  .meta-count { margin: 0 0 0 auto; font-size: 9px; }
+  .sentiment-panel { padding: 25px 0 21px; }
+  .sentiment-heading h2 { font-size: 18px; }
+  .sentiment-scope { font-size: 8px; }
+  .sentiment-legend { justify-content: space-between; gap: 6px; }
+  .legend-item { gap: 5px; font-size: 9px; }
+  .legend-item strong { font-size: 10px; }
+  .legend-count { display: none; }
+  .news-section { padding: 37px 0 50px; }
+  .news-title-row h2 { font-size: 24px; }
+  .saved-toggle { padding: 8px 9px; gap: 6px; font-size: 10px; }
+  .source-filters { gap: 2px; }
+  .source-tab { padding: 7px 8px; font-size: 9px; }
+  .feed-summary { flex-wrap: wrap; font-size: 8px; }
+  .snapshot-note { display: none; }
+  .article-grid { grid-template-columns: 1fr; gap: 10px; }
+  .article-card { min-height: 163px; padding: 15px; }
+  .article-link h3 { font-size: 14px; }
+  .site-footer { flex-wrap: wrap; gap: 8px; padding: 16px 0; }
+  .site-footer p { order: 3; flex: 0 0 100%; margin: 0; }
+  .footer-right { font-size: 7px; }
+}
