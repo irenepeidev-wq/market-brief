@@ -5,7 +5,7 @@ A responsive financial news briefing built with Next.js App Router. It gathers R
 ## Links
 
 - GitHub repository: https://github.com/irenepeidev-wq/market-brief
-- Live Vercel deployment: pending
+- Live Vercel deployment: https://market-brief-beige.vercel.app/
 
 ## Features
 
@@ -22,17 +22,21 @@ Yahoo Finance, MarketWatch, and CNBC publisher feeds are preferred where availab
 
 Requires Node.js 20.9 or newer.
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
 Open <http://localhost:3000>. Build and run the production server with:
 
-    npm run build
-    npm start
+```bash
+npm run build
+npm start
+```
 
 ## Deployment
 
-The project is configured for Vercel's Next.js build detection. No environment variables are required. Add the production URL above after deployment.
+The project is deployed to Vercel with automatic deployments from the GitHub repository. No environment variables are required.
 
 ## Feed and content notes
 
